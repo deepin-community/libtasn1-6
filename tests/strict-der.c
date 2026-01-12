@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 Free Software Foundation, Inc.
+ * Copyright (C) 2002-2026 Free Software Foundation, Inc.
  *
  * This file is part of LIBTASN1.
  *
@@ -18,13 +18,12 @@
  *
  */
 
+#include <config.h>
 
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include "libtasn1.h"
-
-
 
 int
 main (int argc, char *argv[])

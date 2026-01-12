@@ -5,7 +5,7 @@
 
 @var{element}: pointer to an ASN1 structure
 
-@var{octetName}: name of the OCTECT STRING field to expand.
+@var{octetName}: name of the OCTET STRING field to expand.
 
 @var{objectName}: name of the OBJECT IDENTIFIER field to use to define
 the type for expansion.

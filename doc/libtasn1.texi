@@ -15,7 +15,7 @@ This manual is for GNU Libtasn1
 which is a library for Abstract Syntax Notation One (ASN.1) and
 Distinguished Encoding Rules (DER) manipulation.
 
-Copyright @copyright{} 2001-2021 Free Software Foundation, Inc.
+Copyright @copyright{} 2001--2026 Free Software Foundation, Inc.
 
 @quotation
 Permission is granted to copy, distribute and/or modify this document
@@ -351,18 +351,18 @@ DEFINITIONS IMPLICIT TAGS ::=
 
 BEGIN
 
-OtherStruct := SEQUENCE {
+OtherStruct ::= SEQUENCE {
      x       INTEGER,
      y       CHOICE {
          y1 INTEGER,
-         y2 OCTET STRING },
+         y2 OCTET STRING }
 }
 
 Dss-Sig-Value ::= SEQUENCE {
      r       INTEGER,
      s       INTEGER,
-     other   OtherStruct
-     z       INTEGER OPTIONAL,
+     other   OtherStruct,
+     z       INTEGER OPTIONAL
 }
 
 END
@@ -424,7 +424,7 @@ $ asn1Decoding pkix.asn assign.out PKIX1.Dss-Sig-Value
 * ASN.1 field functions::
 * DER functions::
 * Error handling functions::
-* Auxilliary functions::
+* Auxiliary functions::
 @end menu
 
 @node ASN.1 schema functions
@@ -449,8 +449,8 @@ $ asn1Decoding pkix.asn assign.out PKIX1.Dss-Sig-Value
 
 @include texi/errors.c.texi
 
-@node Auxilliary functions
-@section Auxilliary functions
+@node Auxiliary functions
+@section Auxiliary functions
 
 @include texi/parser_aux.c.texi
 @include texi/version.c.texi

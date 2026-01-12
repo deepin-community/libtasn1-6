@@ -1,5 +1,5 @@
 /* asn1Decoding.c ---  program to generate an ASN1 type from a DER coding.
- * Copyright (C) 2002-2021 Free Software Foundation, Inc.
+ * Copyright (C) 2002-2026 Free Software Foundation, Inc.
  *
  * This file is part of LIBTASN1.
  *
@@ -77,7 +77,6 @@ main (int argc, char *argv[])
     {"help", no_argument, 0, 'h'},
     {"strict", no_argument, 0, 's'},
     {"no-time-strict", no_argument, 0, 't'},
-    {"debug", no_argument, 0, 'd'},
     {"benchmark", no_argument, 0, 'b'},
     {"version", no_argument, 0, 'v'},
     {0, 0, 0, 0}
@@ -92,7 +91,7 @@ main (int argc, char *argv[])
   int asn1_result = ASN1_SUCCESS;
   unsigned char *der;
   int der_len = 0, benchmark = 0;
-  int flags = 0, debug = 0;
+  int flags = 0;
   /* FILE *outputFile; */
 
   set_program_name (argv[0]);
@@ -103,7 +102,7 @@ main (int argc, char *argv[])
     {
 
       option_result =
-	getopt_long (argc, argv, "hbdsvtc", long_options, &option_index);
+	getopt_long (argc, argv, "hbsvt", long_options, &option_index);
 
       if (option_result == -1)
 	break;
@@ -116,9 +115,6 @@ main (int argc, char *argv[])
 	case 'b':
 	  benchmark = 1;
 	  break;
-	case 'd':
-	  debug = 1;
-	  break;
 	case 's':
 	case 't':
 	  flags |= ASN1_DECODE_FLAG_STRICT_DER;
@@ -128,9 +124,9 @@ main (int argc, char *argv[])
 	case 'v':		/* VERSION */
 	  version_etc (stdout, program_name, PACKAGE, VERSION,
 		       "Fabio Fiorina", NULL);
-	  exit (0);
+	  exit (EXIT_SUCCESS);
 	  break;
-	case '?':		/* UNKNOW OPTION */
+	case '?':		/* UNKNOWN OPTION */
 	  fprintf (stderr,
 		   "asn1Decoding: option '%s' not recognized or without argument.\n\n",
 		   argv[optind - 1]);
@@ -160,7 +156,7 @@ main (int argc, char *argv[])
       free (inputFileAsnName);
       free (inputFileDerName);
       free (typeName);
-      exit (1);
+      exit (EXIT_FAILURE);
     }
 
   asn1_result =
@@ -188,12 +184,12 @@ main (int argc, char *argv[])
       free (inputFileAsnName);
       free (inputFileDerName);
       free (typeName);
-      exit (1);
+      exit (EXIT_FAILURE);
     }
 
 
   {
-    size_t tmplen;
+    size_t tmplen = 0;
     der = (unsigned char *) read_file (inputFileDerName, RF_BINARY, &tmplen);
     der_len = tmplen;
   }
@@ -201,10 +197,11 @@ main (int argc, char *argv[])
   /* read_binary_file() returns a buffer with more data than required,
    * with this reallocation we ensure that memory accesses outside the
    * boundaries are detected */
-  if (der != NULL && debug != 0)
-    der = realloc (der, der_len);
-
-  if (der == NULL)
+  if (der != NULL)
+    {
+      der = realloc (der, der_len);
+    }
+  else
     {
       fprintf (stderr, "asn1Decoding: could not read '%s'\n",
 	       inputFileDerName);
@@ -213,7 +210,7 @@ main (int argc, char *argv[])
       free (inputFileAsnName);
       free (inputFileDerName);
       free (typeName);
-      exit (1);
+      exit (EXIT_FAILURE);
     }
 
  /*****************************************/
@@ -240,7 +237,7 @@ main (int argc, char *argv[])
       free (inputFileDerName);
       free (typeName);
       free (der);
-      exit (1);
+      exit (EXIT_FAILURE);
     }
 
   asn1_delete_structure (&definitions);
@@ -252,9 +249,9 @@ main (int argc, char *argv[])
   free (typeName);
 
   if (asn1_result != ASN1_SUCCESS)
-    exit (1);
+    exit (EXIT_FAILURE);
 
-  exit (0);
+  return 0;
 }
 
 static int

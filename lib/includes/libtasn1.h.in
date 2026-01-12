@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2002-2021 Free Software Foundation, Inc.
+ * Copyright (C) 2002-2026 Free Software Foundation, Inc.
  *
  * This file is part of LIBTASN1.
  *
@@ -14,9 +14,8 @@
  * Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public
- * License along with LIBTASN1; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA
+ * License along with this library; if not, see
+ * <https://www.gnu.org/licenses/>.
  *
  */
 
@@ -278,6 +277,7 @@ extern "C"
  */
 # define ASN1_DECODE_FLAG_ALLOW_INCORRECT_TIME (1<<2)
 
+  /* *INDENT-OFF* */
 
 /**
  * asn1_data_node_st:
@@ -294,7 +294,10 @@ extern "C"
     const void *value;		/* Node value */
     unsigned int value_len;	/* Node value size */
     unsigned int type;		/* Node value type (ASN1_ETYPE_*) */
-  };
+};
+
+  /* *INDENT-ON* */
+
   typedef struct asn1_data_node_st asn1_data_node_st;
 
 /***********************************/
