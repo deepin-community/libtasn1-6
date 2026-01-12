@@ -1,4 +1,4 @@
-/* A Bison parser, made by GNU Bison 3.7.5.  */
+/* A Bison parser, made by GNU Bison 3.8.2.  */
 
 /* Bison implementation for Yacc-like parsers in C
 
@@ -16,7 +16,7 @@
    GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
 
 /* As a special exception, you may create a larger work that contains
    part or all of the Bison parser skeleton and distribute that work
@@ -46,10 +46,10 @@
    USER NAME SPACE" below.  */
 
 /* Identify Bison output, and Bison version.  */
-#define YYBISON 30705
+#define YYBISON 30802
 
 /* Bison version string.  */
-#define YYBISON_VERSION "3.7.5"
+#define YYBISON_VERSION "3.8.2"
 
 /* Skeleton name.  */
 #define YYSKELETON_NAME "yacc.c"
@@ -78,7 +78,7 @@
 #line 1 "ASN1.y"
 
 /*
- * Copyright (C) 2001-2021 Free Software Foundation, Inc.
+ * Copyright (C) 2001-2026 Free Software Foundation, Inc.
  *
  * This file is part of LIBTASN1.
  *
@@ -93,10 +93,11 @@
  * Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public
- * License along with this library; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA
+ * License along with this library; if not, see
+ * <https://www.gnu.org/licenses/>.
  */
+
+#include <config.h>
 
 /*****************************************************/
 /* File: x509_ASN.y                                  */
@@ -105,9 +106,9 @@
 /*   ASN.1 syntax                                    */
 /*****************************************************/
 
-#include <int.h>
-#include <parser_aux.h>
-#include <structure.h>
+#include "int.h"
+#include "parser_aux.h"
+#include "structure.h"
 #include <libtasn1.h>
 #include "c-ctype.h"
 
@@ -141,12 +142,12 @@ static int _asn1_yylex(void);
     { \
       fprintf(stderr, "%s:%u: Oversize value\n", \
                file_name, line_number); \
-      exit(1); \
+      exit(EXIT_FAILURE);		\
     } \
 }
 #endif
 
-#line 150 "ASN1.c"
+#line 151 "ASN1.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -300,13 +301,13 @@ extern int _asn1_yydebug;
 #if ! defined _ASN1_YYSTYPE && ! defined _ASN1_YYSTYPE_IS_DECLARED
 union _ASN1_YYSTYPE
 {
-#line 77 "ASN1.y"
+#line 78 "ASN1.y"
 
   unsigned int constant;
   char str[ASN1_MAX_NAME_SIZE+1];
   asn1_node node;
 
-#line 310 "ASN1.c"
+#line 311 "ASN1.c"
 
 };
 typedef union _ASN1_YYSTYPE _ASN1_YYSTYPE;
@@ -317,7 +318,9 @@ typedef union _ASN1_YYSTYPE _ASN1_YYSTYPE;
 
 extern _ASN1_YYSTYPE _asn1_yylval;
 
+
 int _asn1_yyparse (void);
+
 
 
 /* Symbol kind.  */
@@ -595,12 +598,18 @@ typedef int yy_state_fast_t;
 # define YY_USE(E) /* empty */
 #endif
 
-#if defined __GNUC__ && ! defined __ICC && 407 <= __GNUC__ * 100 + __GNUC_MINOR__
 /* Suppress an incorrect diagnostic about yylval being uninitialized.  */
-# define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                            \
+#if defined __GNUC__ && ! defined __ICC && 406 <= __GNUC__ * 100 + __GNUC_MINOR__
+# if __GNUC__ * 100 + __GNUC_MINOR__ < 407
+#  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
+    _Pragma ("GCC diagnostic push")                                     \
+    _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")
+# else
+#  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
     _Pragma ("GCC diagnostic push")                                     \
     _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")              \
     _Pragma ("GCC diagnostic ignored \"-Wmaybe-uninitialized\"")
+# endif
 # define YY_IGNORE_MAYBE_UNINITIALIZED_END      \
     _Pragma ("GCC diagnostic pop")
 #else
@@ -819,23 +828,23 @@ static const yytype_int8 yytranslate[] =
 };
 
 #if _ASN1_YYDEBUG
-  /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
+/* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   151,   151,   164,   165,   168,   171,   172,   175,   176,
-     179,   180,   181,   184,   185,   188,   190,   195,   196,   200,
-     202,   207,   208,   212,   213,   214,   217,   219,   223,   224,
-     225,   228,   230,   231,   235,   236,   240,   241,   243,   244,
-     248,   251,   252,   255,   257,   263,   264,   267,   268,   272,
-     273,   277,   278,   282,   283,   287,   288,   292,   293,   297,
-     298,   302,   303,   307,   308,   312,   313,   317,   322,   323,
-     327,   328,   330,   335,   341,   344,   346,   349,   350,   351,
-     352,   353,   354,   355,   356,   357,   358,   359,   360,   361,
-     362,   363,   364,   365,   366,   367,   368,   369,   372,   373,
-     378,   379,   382,   385,   388,   389,   393,   395,   397,   402,
-     404,   406,   411,   415,   416,   421,   422,   423,   424,   425,
-     426,   427,   428,   431,   438,   441,   445,   450,   456,   457,
-     458,   461,   462,   473,   476,   478,   502,   503
+       0,   152,   152,   165,   166,   169,   172,   173,   176,   177,
+     180,   181,   182,   185,   186,   189,   191,   196,   197,   201,
+     203,   208,   209,   213,   214,   215,   218,   220,   224,   225,
+     226,   229,   231,   232,   236,   237,   241,   242,   244,   245,
+     249,   252,   253,   256,   258,   264,   265,   268,   269,   273,
+     274,   278,   279,   283,   284,   288,   289,   293,   294,   298,
+     299,   303,   304,   308,   309,   313,   314,   318,   323,   324,
+     328,   329,   331,   336,   342,   345,   347,   350,   351,   352,
+     353,   354,   355,   356,   357,   358,   359,   360,   361,   362,
+     363,   364,   365,   366,   367,   368,   369,   370,   373,   374,
+     379,   380,   383,   386,   389,   390,   394,   396,   398,   403,
+     405,   407,   412,   416,   417,   422,   423,   424,   425,   426,
+     427,   428,   429,   432,   439,   442,   446,   451,   457,   458,
+     459,   462,   463,   474,   477,   479,   503,   504
 };
 #endif
 
@@ -884,20 +893,6 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#ifdef YYPRINT
-/* YYTOKNUM[NUM] -- (External) token number corresponding to the
-   (internal) symbol number NUM (which must be that of a token).  */
-static const yytype_int16 yytoknum[] =
-{
-       0,   256,   257,   258,   259,   260,   261,   262,   263,   264,
-     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
-     275,   276,   277,   278,   279,   280,   281,   282,   283,   284,
-     285,   286,   287,   288,   289,   290,   291,   292,   293,   294,
-     295,   296,   297,   298,   299,   300,   301,   302,   303,    43,
-      45,    40,    41,    44,    91,    93,   124,   123,   125,    46
-};
-#endif
-
 #define YYPACT_NINF (-140)
 
 #define yypact_value_is_default(Yyn) \
@@ -908,8 +903,8 @@ static const yytype_int16 yytoknum[] =
 #define yytable_value_is_error(Yyn) \
   0
 
-  /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
-     STATE-NUM.  */
+/* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
+   STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
       41,   -27,    32,    17,     0,  -140,    90,  -140,    19,  -140,
@@ -938,9 +933,9 @@ static const yytype_int16 yypact[] =
      225,   186,   220,   187,  -140,  -140,  -140,  -140
 };
 
-  /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
-     Performed when YYTABLE does not specify something else to do.  Zero
-     means the default is an error.  */
+/* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
+   Performed when YYTABLE does not specify something else to do.  Zero
+   means the default is an error.  */
 static const yytype_uint8 yydefact[] =
 {
        0,   135,     0,     0,     0,     1,     0,     8,     9,   134,
@@ -969,7 +964,7 @@ static const yytype_uint8 yydefact[] =
        0,     0,     0,     0,    11,    39,   123,    44
 };
 
-  /* YYPGOTO[NTERM-NUM].  */
+/* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
     -140,  -140,  -140,  -140,  -130,  -139,    14,  -140,    54,  -140,
@@ -980,7 +975,7 @@ static const yytype_int16 yypgoto[] =
      210,  -140,  -140,  -140
 };
 
-  /* YYDEFGOTO[NTERM-NUM].  */
+/* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_uint8 yydefgoto[] =
 {
        0,     2,   137,   138,   139,    10,   170,   227,   146,   147,
@@ -991,9 +986,9 @@ static const yytype_uint8 yydefgoto[] =
       37,    38,     3,    15
 };
 
-  /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
-     positive, shift that token.  If negative, reduce the rule whose
-     number is the opposite.  If YYTABLE_NINF, syntax error.  */
+/* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
+   positive, shift that token.  If negative, reduce the rule whose
+   number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int16 yytable[] =
 {
       18,   131,   169,   178,     7,     8,   106,     7,     8,     7,
@@ -1052,8 +1047,8 @@ static const yytype_int16 yycheck[] =
       97,   195,   154,   150,   186,    99,    -1,    -1,    38
 };
 
-  /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
-     symbol of state STATE-NUM.  */
+/* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
+   state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
        0,     5,    61,   112,    57,     0,    31,     4,     5,    58,
@@ -1082,7 +1077,7 @@ static const yytype_int8 yystos[] =
       50,    66,     9,    65,     4,    52,    10,    52
 };
 
-  /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
+/* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
        0,    60,    61,    62,    62,    63,    64,    64,    65,    65,
@@ -1101,7 +1096,7 @@ static const yytype_int8 yyr1[] =
      110,   111,   111,   112,   112,   112,   113,   113
 };
 
-  /* YYR2[YYN] -- Number of symbols on the right hand side of rule YYN.  */
+/* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
        0,     2,     8,     1,     2,     2,     1,     1,     1,     1,
@@ -1129,6 +1124,7 @@ enum { YYENOMEM = -2 };
 #define YYACCEPT        goto yyacceptlab
 #define YYABORT         goto yyabortlab
 #define YYERROR         goto yyerrorlab
+#define YYNOMEM         goto yyexhaustedlab
 
 
 #define YYRECOVERING()  (!!yyerrstatus)
@@ -1169,10 +1165,7 @@ do {                                            \
     YYFPRINTF Args;                             \
 } while (0)
 
-/* This macro is provided for backward compatibility. */
-# ifndef YY_LOCATION_PRINT
-#  define YY_LOCATION_PRINT(File, Loc) ((void) 0)
-# endif
+
 
 
 # define YY_SYMBOL_PRINT(Title, Kind, Value, Location)                    \
@@ -1199,10 +1192,6 @@ yy_symbol_value_print (FILE *yyo,
   YY_USE (yyoutput);
   if (!yyvaluep)
     return;
-# ifdef YYPRINT
-  if (yykind < YYNTOKENS)
-    YYPRINT (yyo, yytoknum[yykind], *yyvaluep);
-# endif
   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
   YY_USE (yykind);
   YY_IGNORE_MAYBE_UNINITIALIZED_END
@@ -1657,6 +1646,7 @@ yyparse (void)
   YYDPRINTF ((stderr, "Starting parse\n"));
 
   yychar = _ASN1_YYEMPTY; /* Cause a token to be read.  */
+
   goto yysetstate;
 
 
@@ -1682,7 +1672,7 @@ yysetstate:
 
   if (yyss + yystacksize - 1 <= yyssp)
 #if !defined yyoverflow && !defined YYSTACK_RELOCATE
-    goto yyexhaustedlab;
+    YYNOMEM;
 #else
     {
       /* Get the current used size of the three stacks, in elements.  */
@@ -1710,7 +1700,7 @@ yysetstate:
 # else /* defined YYSTACK_RELOCATE */
       /* Extend the stack our own way.  */
       if (YYMAXDEPTH <= yystacksize)
-        goto yyexhaustedlab;
+        YYNOMEM;
       yystacksize *= 2;
       if (YYMAXDEPTH < yystacksize)
         yystacksize = YYMAXDEPTH;
@@ -1721,7 +1711,7 @@ yysetstate:
           YY_CAST (union yyalloc *,
                    YYSTACK_ALLOC (YY_CAST (YYSIZE_T, YYSTACK_BYTES (yystacksize))));
         if (! yyptr)
-          goto yyexhaustedlab;
+          YYNOMEM;
         YYSTACK_RELOCATE (yyss_alloc, yyss);
         YYSTACK_RELOCATE (yyvs_alloc, yyvs);
 #  undef YYSTACK_RELOCATE
@@ -1742,6 +1732,7 @@ yysetstate:
         YYABORT;
     }
 #endif /* !defined yyoverflow && !defined YYSTACK_RELOCATE */
+
 
   if (yystate == YYFINAL)
     YYACCEPT;
@@ -1855,7 +1846,7 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* definitions: definitions_id DEFINITIONS explicit_implicit TAGS "::=" BEGIN type_constant_list END  */
-#line 154 "ASN1.y"
+#line 155 "ASN1.y"
                    {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_DEFINITIONS|(yyvsp[-5].constant));
                     _asn1_set_name((yyval.node),_asn1_get_name((yyvsp[-7].node)));
                     _asn1_set_name((yyvsp[-7].node),"");
@@ -1864,828 +1855,828 @@ yyreduce:
 
 		    p_tree=(yyval.node);
 		    }
-#line 1868 "ASN1.c"
+#line 1859 "ASN1.c"
     break;
 
   case 3: /* pos_num: NUM  */
-#line 164 "ASN1.y"
+#line 165 "ASN1.y"
                       {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1874 "ASN1.c"
+#line 1865 "ASN1.c"
     break;
 
   case 4: /* pos_num: '+' NUM  */
-#line 165 "ASN1.y"
+#line 166 "ASN1.y"
                       {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1880 "ASN1.c"
+#line 1871 "ASN1.c"
     break;
 
   case 5: /* neg_num: '-' NUM  */
-#line 168 "ASN1.y"
+#line 169 "ASN1.y"
                       {SAFE_COPY((yyval.str),sizeof((yyval.str)),"-%s",(yyvsp[0].str));}
-#line 1886 "ASN1.c"
+#line 1877 "ASN1.c"
     break;
 
   case 6: /* pos_neg_num: pos_num  */
-#line 171 "ASN1.y"
+#line 172 "ASN1.y"
                         {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1892 "ASN1.c"
+#line 1883 "ASN1.c"
     break;
 
   case 7: /* pos_neg_num: neg_num  */
-#line 172 "ASN1.y"
+#line 173 "ASN1.y"
                         {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1898 "ASN1.c"
+#line 1889 "ASN1.c"
     break;
 
   case 8: /* num_identifier: NUM  */
-#line 175 "ASN1.y"
+#line 176 "ASN1.y"
                                  {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1904 "ASN1.c"
+#line 1895 "ASN1.c"
     break;
 
   case 9: /* num_identifier: IDENTIFIER  */
-#line 176 "ASN1.y"
+#line 177 "ASN1.y"
                                  {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1910 "ASN1.c"
+#line 1901 "ASN1.c"
     break;
 
   case 10: /* int_identifier: NUM  */
-#line 179 "ASN1.y"
+#line 180 "ASN1.y"
                                  {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1916 "ASN1.c"
+#line 1907 "ASN1.c"
     break;
 
   case 11: /* int_identifier: '-' NUM  */
-#line 180 "ASN1.y"
+#line 181 "ASN1.y"
                                  {SAFE_COPY((yyval.str),sizeof((yyval.str)),"-%s",(yyvsp[0].str));}
-#line 1922 "ASN1.c"
+#line 1913 "ASN1.c"
     break;
 
   case 12: /* int_identifier: IDENTIFIER  */
-#line 181 "ASN1.y"
+#line 182 "ASN1.y"
                                  {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1928 "ASN1.c"
+#line 1919 "ASN1.c"
     break;
 
   case 13: /* pos_neg_identifier: pos_neg_num  */
-#line 184 "ASN1.y"
+#line 185 "ASN1.y"
                                      {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1934 "ASN1.c"
+#line 1925 "ASN1.c"
     break;
 
   case 14: /* pos_neg_identifier: IDENTIFIER  */
-#line 185 "ASN1.y"
+#line 186 "ASN1.y"
                                      {snprintf((yyval.str),sizeof((yyval.str)),"%s",(yyvsp[0].str));}
-#line 1940 "ASN1.c"
+#line 1931 "ASN1.c"
     break;
 
   case 15: /* constant: '(' pos_neg_num ')'  */
-#line 188 "ASN1.y"
+#line 189 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_CONSTANT);
                                        _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 1947 "ASN1.c"
+#line 1938 "ASN1.c"
     break;
 
   case 16: /* constant: IDENTIFIER '(' pos_neg_num ')'  */
-#line 190 "ASN1.y"
+#line 191 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_CONSTANT);
 	                               _asn1_set_name((yyval.node),(yyvsp[-3].str));
                                        _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 1955 "ASN1.c"
+#line 1946 "ASN1.c"
     break;
 
   case 17: /* constant_list: constant  */
-#line 195 "ASN1.y"
+#line 196 "ASN1.y"
                                            {(yyval.node)=(yyvsp[0].node);}
-#line 1961 "ASN1.c"
+#line 1952 "ASN1.c"
     break;
 
   case 18: /* constant_list: constant_list ',' constant  */
-#line 196 "ASN1.y"
+#line 197 "ASN1.y"
                                            {(yyval.node)=(yyvsp[-2].node);
                                             _asn1_set_right(_asn1_get_last_right((yyvsp[-2].node)),(yyvsp[0].node));}
-#line 1968 "ASN1.c"
+#line 1959 "ASN1.c"
     break;
 
   case 19: /* obj_constant: num_identifier  */
-#line 200 "ASN1.y"
+#line 201 "ASN1.y"
                                   {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_CONSTANT);
                                    _asn1_set_value((yyval.node),(yyvsp[0].str),strlen((yyvsp[0].str))+1);}
-#line 1975 "ASN1.c"
+#line 1966 "ASN1.c"
     break;
 
   case 20: /* obj_constant: IDENTIFIER '(' NUM ')'  */
-#line 202 "ASN1.y"
+#line 203 "ASN1.y"
                                    {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_CONSTANT);
 	                            _asn1_set_name((yyval.node),(yyvsp[-3].str));
                                     _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 1983 "ASN1.c"
+#line 1974 "ASN1.c"
     break;
 
   case 21: /* obj_constant_list: obj_constant  */
-#line 207 "ASN1.y"
+#line 208 "ASN1.y"
                                                    {(yyval.node)=(yyvsp[0].node);}
-#line 1989 "ASN1.c"
+#line 1980 "ASN1.c"
     break;
 
   case 22: /* obj_constant_list: obj_constant_list obj_constant  */
-#line 208 "ASN1.y"
+#line 209 "ASN1.y"
                                                    {(yyval.node)=(yyvsp[-1].node);
                                                     _asn1_set_right(_asn1_get_last_right((yyvsp[-1].node)),(yyvsp[0].node));}
-#line 1996 "ASN1.c"
+#line 1987 "ASN1.c"
     break;
 
   case 23: /* class: UNIVERSAL  */
-#line 212 "ASN1.y"
+#line 213 "ASN1.y"
                       {(yyval.constant)=CONST_UNIVERSAL;}
-#line 2002 "ASN1.c"
+#line 1993 "ASN1.c"
     break;
 
   case 24: /* class: PRIVATE  */
-#line 213 "ASN1.y"
+#line 214 "ASN1.y"
                       {(yyval.constant)=CONST_PRIVATE;}
-#line 2008 "ASN1.c"
+#line 1999 "ASN1.c"
     break;
 
   case 25: /* class: APPLICATION  */
-#line 214 "ASN1.y"
+#line 215 "ASN1.y"
                       {(yyval.constant)=CONST_APPLICATION;}
-#line 2014 "ASN1.c"
+#line 2005 "ASN1.c"
     break;
 
   case 26: /* tag_type: '[' NUM ']'  */
-#line 217 "ASN1.y"
+#line 218 "ASN1.y"
                            {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_TAG);
                             _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 2021 "ASN1.c"
+#line 2012 "ASN1.c"
     break;
 
   case 27: /* tag_type: '[' class NUM ']'  */
-#line 219 "ASN1.y"
+#line 220 "ASN1.y"
                                {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_TAG | (yyvsp[-2].constant));
                                 _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 2028 "ASN1.c"
+#line 2019 "ASN1.c"
     break;
 
   case 28: /* tag: tag_type  */
-#line 223 "ASN1.y"
+#line 224 "ASN1.y"
                           {(yyval.node)=(yyvsp[0].node);}
-#line 2034 "ASN1.c"
+#line 2025 "ASN1.c"
     break;
 
   case 29: /* tag: tag_type EXPLICIT  */
-#line 224 "ASN1.y"
+#line 225 "ASN1.y"
                           {(yyval.node)=_asn1_mod_type((yyvsp[-1].node),CONST_EXPLICIT);}
-#line 2040 "ASN1.c"
+#line 2031 "ASN1.c"
     break;
 
   case 30: /* tag: tag_type IMPLICIT  */
-#line 225 "ASN1.y"
+#line 226 "ASN1.y"
                           {(yyval.node)=_asn1_mod_type((yyvsp[-1].node),CONST_IMPLICIT);}
-#line 2046 "ASN1.c"
+#line 2037 "ASN1.c"
     break;
 
   case 31: /* default: DEFAULT pos_neg_identifier  */
-#line 228 "ASN1.y"
+#line 229 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_DEFAULT);
                                        _asn1_set_value((yyval.node),(yyvsp[0].str),strlen((yyvsp[0].str))+1);}
-#line 2053 "ASN1.c"
+#line 2044 "ASN1.c"
     break;
 
   case 32: /* default: DEFAULT ASN1_TRUE  */
-#line 230 "ASN1.y"
+#line 231 "ASN1.y"
                                        {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_DEFAULT|CONST_TRUE);}
-#line 2059 "ASN1.c"
+#line 2050 "ASN1.c"
     break;
 
   case 33: /* default: DEFAULT ASN1_FALSE  */
-#line 231 "ASN1.y"
+#line 232 "ASN1.y"
                                        {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_DEFAULT|CONST_FALSE);}
-#line 2065 "ASN1.c"
+#line 2056 "ASN1.c"
     break;
 
   case 36: /* integer_def: INTEGER  */
-#line 240 "ASN1.y"
+#line 241 "ASN1.y"
                                         {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_INTEGER);}
-#line 2071 "ASN1.c"
+#line 2062 "ASN1.c"
     break;
 
   case 37: /* integer_def: INTEGER '{' constant_list '}'  */
-#line 241 "ASN1.y"
+#line 242 "ASN1.y"
                                         {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_INTEGER|CONST_LIST);
 	                                 _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2078 "ASN1.c"
+#line 2069 "ASN1.c"
     break;
 
   case 38: /* integer_def: integer_def '(' pos_neg_list ')'  */
-#line 243 "ASN1.y"
+#line 244 "ASN1.y"
                                              {(yyval.node)=(yyvsp[-3].node);}
-#line 2084 "ASN1.c"
+#line 2075 "ASN1.c"
     break;
 
   case 39: /* integer_def: integer_def '(' int_identifier '.' '.' int_identifier ')'  */
-#line 245 "ASN1.y"
+#line 246 "ASN1.y"
                                         {(yyval.node)=(yyvsp[-6].node);}
-#line 2090 "ASN1.c"
+#line 2081 "ASN1.c"
     break;
 
   case 40: /* boolean_def: BOOLEAN  */
-#line 248 "ASN1.y"
+#line 249 "ASN1.y"
                        {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_BOOLEAN);}
-#line 2096 "ASN1.c"
+#line 2087 "ASN1.c"
     break;
 
   case 41: /* Time: UTCTime  */
-#line 251 "ASN1.y"
+#line 252 "ASN1.y"
                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_UTC_TIME);}
-#line 2102 "ASN1.c"
+#line 2093 "ASN1.c"
     break;
 
   case 42: /* Time: GeneralizedTime  */
-#line 252 "ASN1.y"
+#line 253 "ASN1.y"
                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_GENERALIZED_TIME);}
-#line 2108 "ASN1.c"
+#line 2099 "ASN1.c"
     break;
 
   case 43: /* size_def2: SIZE '(' num_identifier ')'  */
-#line 255 "ASN1.y"
+#line 256 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SIZE|CONST_1_PARAM);
 	                              _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 2115 "ASN1.c"
+#line 2106 "ASN1.c"
     break;
 
   case 44: /* size_def2: SIZE '(' num_identifier '.' '.' num_identifier ')'  */
-#line 258 "ASN1.y"
+#line 259 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SIZE|CONST_MIN_MAX);
 	                              _asn1_set_value((yyval.node),(yyvsp[-4].str),strlen((yyvsp[-4].str))+1);
                                       _asn1_set_name((yyval.node),(yyvsp[-1].str));}
-#line 2123 "ASN1.c"
+#line 2114 "ASN1.c"
     break;
 
   case 45: /* size_def: size_def2  */
-#line 263 "ASN1.y"
+#line 264 "ASN1.y"
                                {(yyval.node)=(yyvsp[0].node);}
-#line 2129 "ASN1.c"
+#line 2120 "ASN1.c"
     break;
 
   case 46: /* size_def: '(' size_def2 ')'  */
-#line 264 "ASN1.y"
+#line 265 "ASN1.y"
                                {(yyval.node)=(yyvsp[-1].node);}
-#line 2135 "ASN1.c"
+#line 2126 "ASN1.c"
     break;
 
   case 47: /* generalstring_def: GeneralString  */
-#line 267 "ASN1.y"
+#line 268 "ASN1.y"
                                  {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_GENERALSTRING);}
-#line 2141 "ASN1.c"
+#line 2132 "ASN1.c"
     break;
 
   case 48: /* generalstring_def: GeneralString size_def  */
-#line 268 "ASN1.y"
+#line 269 "ASN1.y"
                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_GENERALSTRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2148 "ASN1.c"
+#line 2139 "ASN1.c"
     break;
 
   case 49: /* numericstring_def: NumericString  */
-#line 272 "ASN1.y"
+#line 273 "ASN1.y"
                                  {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_NUMERIC_STRING|CONST_UNIVERSAL);}
-#line 2154 "ASN1.c"
+#line 2145 "ASN1.c"
     break;
 
   case 50: /* numericstring_def: NumericString size_def  */
-#line 273 "ASN1.y"
+#line 274 "ASN1.y"
                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_NUMERIC_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2161 "ASN1.c"
+#line 2152 "ASN1.c"
     break;
 
   case 51: /* ia5string_def: IA5String  */
-#line 277 "ASN1.y"
+#line 278 "ASN1.y"
                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_IA5_STRING);}
-#line 2167 "ASN1.c"
+#line 2158 "ASN1.c"
     break;
 
   case 52: /* ia5string_def: IA5String size_def  */
-#line 278 "ASN1.y"
+#line 279 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_IA5_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2174 "ASN1.c"
+#line 2165 "ASN1.c"
     break;
 
   case 53: /* teletexstring_def: TeletexString  */
-#line 282 "ASN1.y"
+#line 283 "ASN1.y"
                                  {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_TELETEX_STRING);}
-#line 2180 "ASN1.c"
+#line 2171 "ASN1.c"
     break;
 
   case 54: /* teletexstring_def: TeletexString size_def  */
-#line 283 "ASN1.y"
+#line 284 "ASN1.y"
                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_TELETEX_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2187 "ASN1.c"
+#line 2178 "ASN1.c"
     break;
 
   case 55: /* printablestring_def: PrintableString  */
-#line 287 "ASN1.y"
+#line 288 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_PRINTABLE_STRING);}
-#line 2193 "ASN1.c"
+#line 2184 "ASN1.c"
     break;
 
   case 56: /* printablestring_def: PrintableString size_def  */
-#line 288 "ASN1.y"
+#line 289 "ASN1.y"
                                            {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_PRINTABLE_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2200 "ASN1.c"
+#line 2191 "ASN1.c"
     break;
 
   case 57: /* universalstring_def: UniversalString  */
-#line 292 "ASN1.y"
+#line 293 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_UNIVERSAL_STRING);}
-#line 2206 "ASN1.c"
+#line 2197 "ASN1.c"
     break;
 
   case 58: /* universalstring_def: UniversalString size_def  */
-#line 293 "ASN1.y"
+#line 294 "ASN1.y"
                                            {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_UNIVERSAL_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2213 "ASN1.c"
+#line 2204 "ASN1.c"
     break;
 
   case 59: /* bmpstring_def: BMPString  */
-#line 297 "ASN1.y"
+#line 298 "ASN1.y"
                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_BMP_STRING);}
-#line 2219 "ASN1.c"
+#line 2210 "ASN1.c"
     break;
 
   case 60: /* bmpstring_def: BMPString size_def  */
-#line 298 "ASN1.y"
+#line 299 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_BMP_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2226 "ASN1.c"
+#line 2217 "ASN1.c"
     break;
 
   case 61: /* utf8string_def: UTF8String  */
-#line 302 "ASN1.y"
+#line 303 "ASN1.y"
                            {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_UTF8_STRING);}
-#line 2232 "ASN1.c"
+#line 2223 "ASN1.c"
     break;
 
   case 62: /* utf8string_def: UTF8String size_def  */
-#line 303 "ASN1.y"
+#line 304 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_UTF8_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2239 "ASN1.c"
+#line 2230 "ASN1.c"
     break;
 
   case 63: /* visiblestring_def: VisibleString  */
-#line 307 "ASN1.y"
+#line 308 "ASN1.y"
                                  {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_VISIBLE_STRING);}
-#line 2245 "ASN1.c"
+#line 2236 "ASN1.c"
     break;
 
   case 64: /* visiblestring_def: VisibleString size_def  */
-#line 308 "ASN1.y"
+#line 309 "ASN1.y"
                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_VISIBLE_STRING|CONST_SIZE);
 					  _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2252 "ASN1.c"
+#line 2243 "ASN1.c"
     break;
 
   case 65: /* octet_string_def: OCTET STRING  */
-#line 312 "ASN1.y"
+#line 313 "ASN1.y"
                                           {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OCTET_STRING);}
-#line 2258 "ASN1.c"
+#line 2249 "ASN1.c"
     break;
 
   case 66: /* octet_string_def: OCTET STRING size_def  */
-#line 313 "ASN1.y"
+#line 314 "ASN1.y"
                                           {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OCTET_STRING|CONST_SIZE);
                                            _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2265 "ASN1.c"
+#line 2256 "ASN1.c"
     break;
 
   case 67: /* bit_element: IDENTIFIER '(' NUM ')'  */
-#line 317 "ASN1.y"
+#line 318 "ASN1.y"
                                    {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_CONSTANT);
 	                           _asn1_set_name((yyval.node),(yyvsp[-3].str));
                                     _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);}
-#line 2273 "ASN1.c"
+#line 2264 "ASN1.c"
     break;
 
   case 68: /* bit_element_list: bit_element  */
-#line 322 "ASN1.y"
+#line 323 "ASN1.y"
                                   {(yyval.node)=(yyvsp[0].node);}
-#line 2279 "ASN1.c"
+#line 2270 "ASN1.c"
     break;
 
   case 69: /* bit_element_list: bit_element_list ',' bit_element  */
-#line 323 "ASN1.y"
+#line 324 "ASN1.y"
                                                       {(yyval.node)=(yyvsp[-2].node);
                                                        _asn1_set_right(_asn1_get_last_right((yyvsp[-2].node)),(yyvsp[0].node));}
-#line 2286 "ASN1.c"
+#line 2277 "ASN1.c"
     break;
 
   case 70: /* bit_string_def: BIT STRING  */
-#line 327 "ASN1.y"
+#line 328 "ASN1.y"
                                {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_BIT_STRING);}
-#line 2292 "ASN1.c"
+#line 2283 "ASN1.c"
     break;
 
   case 71: /* bit_string_def: BIT STRING size_def  */
-#line 328 "ASN1.y"
+#line 329 "ASN1.y"
                                      {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_BIT_STRING|CONST_SIZE);
                                       _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2299 "ASN1.c"
+#line 2290 "ASN1.c"
     break;
 
   case 72: /* bit_string_def: BIT STRING '{' bit_element_list '}'  */
-#line 331 "ASN1.y"
+#line 332 "ASN1.y"
                                {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_BIT_STRING|CONST_LIST);
                                 _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2306 "ASN1.c"
+#line 2297 "ASN1.c"
     break;
 
   case 73: /* enumerated_def: ENUMERATED '{' bit_element_list '}'  */
-#line 336 "ASN1.y"
+#line 337 "ASN1.y"
                                {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_ENUMERATED|CONST_LIST);
                                 _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2313 "ASN1.c"
+#line 2304 "ASN1.c"
     break;
 
   case 74: /* object_def: OBJECT STR_IDENTIFIER  */
-#line 341 "ASN1.y"
+#line 342 "ASN1.y"
                                     {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OBJECT_ID);}
-#line 2319 "ASN1.c"
+#line 2310 "ASN1.c"
     break;
 
   case 75: /* type_assig_right: IDENTIFIER  */
-#line 344 "ASN1.y"
+#line 345 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_IDENTIFIER);
                                        _asn1_set_value((yyval.node),(yyvsp[0].str),strlen((yyvsp[0].str))+1);}
-#line 2326 "ASN1.c"
+#line 2317 "ASN1.c"
     break;
 
   case 76: /* type_assig_right: IDENTIFIER size_def  */
-#line 346 "ASN1.y"
+#line 347 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_IDENTIFIER|CONST_SIZE);
                                        _asn1_set_value((yyval.node),(yyvsp[-1].str),strlen((yyvsp[-1].str))+1);
                                        _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2334 "ASN1.c"
+#line 2325 "ASN1.c"
     break;
 
   case 77: /* type_assig_right: integer_def  */
-#line 349 "ASN1.y"
+#line 350 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2340 "ASN1.c"
+#line 2331 "ASN1.c"
     break;
 
   case 78: /* type_assig_right: enumerated_def  */
-#line 350 "ASN1.y"
+#line 351 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2346 "ASN1.c"
+#line 2337 "ASN1.c"
     break;
 
   case 79: /* type_assig_right: boolean_def  */
-#line 351 "ASN1.y"
+#line 352 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2352 "ASN1.c"
+#line 2343 "ASN1.c"
     break;
 
   case 81: /* type_assig_right: octet_string_def  */
-#line 353 "ASN1.y"
+#line 354 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2358 "ASN1.c"
+#line 2349 "ASN1.c"
     break;
 
   case 82: /* type_assig_right: bit_string_def  */
-#line 354 "ASN1.y"
+#line 355 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2364 "ASN1.c"
+#line 2355 "ASN1.c"
     break;
 
   case 83: /* type_assig_right: generalstring_def  */
-#line 355 "ASN1.y"
+#line 356 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2370 "ASN1.c"
+#line 2361 "ASN1.c"
     break;
 
   case 84: /* type_assig_right: numericstring_def  */
-#line 356 "ASN1.y"
+#line 357 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2376 "ASN1.c"
+#line 2367 "ASN1.c"
     break;
 
   case 85: /* type_assig_right: ia5string_def  */
-#line 357 "ASN1.y"
+#line 358 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2382 "ASN1.c"
+#line 2373 "ASN1.c"
     break;
 
   case 86: /* type_assig_right: teletexstring_def  */
-#line 358 "ASN1.y"
+#line 359 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2388 "ASN1.c"
+#line 2379 "ASN1.c"
     break;
 
   case 87: /* type_assig_right: printablestring_def  */
-#line 359 "ASN1.y"
+#line 360 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2394 "ASN1.c"
+#line 2385 "ASN1.c"
     break;
 
   case 88: /* type_assig_right: universalstring_def  */
-#line 360 "ASN1.y"
+#line 361 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2400 "ASN1.c"
+#line 2391 "ASN1.c"
     break;
 
   case 89: /* type_assig_right: bmpstring_def  */
-#line 361 "ASN1.y"
+#line 362 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2406 "ASN1.c"
+#line 2397 "ASN1.c"
     break;
 
   case 90: /* type_assig_right: utf8string_def  */
-#line 362 "ASN1.y"
+#line 363 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2412 "ASN1.c"
+#line 2403 "ASN1.c"
     break;
 
   case 91: /* type_assig_right: visiblestring_def  */
-#line 363 "ASN1.y"
+#line 364 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2418 "ASN1.c"
+#line 2409 "ASN1.c"
     break;
 
   case 92: /* type_assig_right: sequence_def  */
-#line 364 "ASN1.y"
+#line 365 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2424 "ASN1.c"
+#line 2415 "ASN1.c"
     break;
 
   case 93: /* type_assig_right: object_def  */
-#line 365 "ASN1.y"
+#line 366 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2430 "ASN1.c"
+#line 2421 "ASN1.c"
     break;
 
   case 94: /* type_assig_right: choise_def  */
-#line 366 "ASN1.y"
+#line 367 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2436 "ASN1.c"
+#line 2427 "ASN1.c"
     break;
 
   case 95: /* type_assig_right: any_def  */
-#line 367 "ASN1.y"
+#line 368 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2442 "ASN1.c"
+#line 2433 "ASN1.c"
     break;
 
   case 96: /* type_assig_right: set_def  */
-#line 368 "ASN1.y"
+#line 369 "ASN1.y"
                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2448 "ASN1.c"
+#line 2439 "ASN1.c"
     break;
 
   case 97: /* type_assig_right: TOKEN_NULL  */
-#line 369 "ASN1.y"
+#line 370 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_NULL);}
-#line 2454 "ASN1.c"
+#line 2445 "ASN1.c"
     break;
 
   case 98: /* type_assig_right_tag: type_assig_right  */
-#line 372 "ASN1.y"
+#line 373 "ASN1.y"
                                               {(yyval.node)=(yyvsp[0].node);}
-#line 2460 "ASN1.c"
+#line 2451 "ASN1.c"
     break;
 
   case 99: /* type_assig_right_tag: tag type_assig_right  */
-#line 373 "ASN1.y"
+#line 374 "ASN1.y"
                                               {(yyval.node)=_asn1_mod_type((yyvsp[0].node),CONST_TAG);
                                                _asn1_set_right((yyvsp[-1].node),_asn1_get_down((yyval.node)));
                                                _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2468 "ASN1.c"
+#line 2459 "ASN1.c"
     break;
 
   case 100: /* type_assig_right_tag_default: type_assig_right_tag  */
-#line 378 "ASN1.y"
+#line 379 "ASN1.y"
                                                       {(yyval.node)=(yyvsp[0].node);}
-#line 2474 "ASN1.c"
+#line 2465 "ASN1.c"
     break;
 
   case 101: /* type_assig_right_tag_default: type_assig_right_tag default  */
-#line 379 "ASN1.y"
+#line 380 "ASN1.y"
                                                       {(yyval.node)=_asn1_mod_type((yyvsp[-1].node),CONST_DEFAULT);
                                                        _asn1_set_right((yyvsp[0].node),_asn1_get_down((yyval.node)));
 						       _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2482 "ASN1.c"
+#line 2473 "ASN1.c"
     break;
 
   case 102: /* type_assig_right_tag_default: type_assig_right_tag OPTIONAL  */
-#line 382 "ASN1.y"
+#line 383 "ASN1.y"
                                                       {(yyval.node)=_asn1_mod_type((yyvsp[-1].node),CONST_OPTION);}
-#line 2488 "ASN1.c"
+#line 2479 "ASN1.c"
     break;
 
   case 103: /* type_assig: IDENTIFIER type_assig_right_tag_default  */
-#line 385 "ASN1.y"
+#line 386 "ASN1.y"
                                                       {(yyval.node)=_asn1_set_name((yyvsp[0].node),(yyvsp[-1].str));}
-#line 2494 "ASN1.c"
+#line 2485 "ASN1.c"
     break;
 
   case 104: /* type_assig_list: type_assig  */
-#line 388 "ASN1.y"
+#line 389 "ASN1.y"
                                                {(yyval.node)=(yyvsp[0].node);}
-#line 2500 "ASN1.c"
+#line 2491 "ASN1.c"
     break;
 
   case 105: /* type_assig_list: type_assig_list ',' type_assig  */
-#line 389 "ASN1.y"
+#line 390 "ASN1.y"
                                                {(yyval.node)=(yyvsp[-2].node);
                                                 _asn1_set_right(_asn1_get_last_right((yyvsp[-2].node)),(yyvsp[0].node));}
-#line 2507 "ASN1.c"
+#line 2498 "ASN1.c"
     break;
 
   case 106: /* sequence_def: SEQUENCE '{' type_assig_list '}'  */
-#line 393 "ASN1.y"
+#line 394 "ASN1.y"
                                              {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SEQUENCE);
                                               _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2514 "ASN1.c"
+#line 2505 "ASN1.c"
     break;
 
   case 107: /* sequence_def: SEQUENCE OF type_assig_right  */
-#line 395 "ASN1.y"
+#line 396 "ASN1.y"
                                              {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SEQUENCE_OF);
                                               _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2521 "ASN1.c"
+#line 2512 "ASN1.c"
     break;
 
   case 108: /* sequence_def: SEQUENCE size_def OF type_assig_right  */
-#line 397 "ASN1.y"
+#line 398 "ASN1.y"
                                            {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SEQUENCE_OF|CONST_SIZE);
                                             _asn1_set_right((yyvsp[-2].node),(yyvsp[0].node));
                                             _asn1_set_down((yyval.node),(yyvsp[-2].node));}
-#line 2529 "ASN1.c"
+#line 2520 "ASN1.c"
     break;
 
   case 109: /* set_def: SET '{' type_assig_list '}'  */
-#line 402 "ASN1.y"
+#line 403 "ASN1.y"
                                     {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SET);
                                      _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2536 "ASN1.c"
+#line 2527 "ASN1.c"
     break;
 
   case 110: /* set_def: SET OF type_assig_right  */
-#line 404 "ASN1.y"
+#line 405 "ASN1.y"
                                     {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SET_OF);
                                      _asn1_set_down((yyval.node),(yyvsp[0].node));}
-#line 2543 "ASN1.c"
+#line 2534 "ASN1.c"
     break;
 
   case 111: /* set_def: SET size_def OF type_assig_right  */
-#line 406 "ASN1.y"
+#line 407 "ASN1.y"
                                       {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_SET_OF|CONST_SIZE);
                                        _asn1_set_right((yyvsp[-2].node),(yyvsp[0].node));
                                        _asn1_set_down((yyval.node),(yyvsp[-2].node));}
-#line 2551 "ASN1.c"
+#line 2542 "ASN1.c"
     break;
 
   case 112: /* choise_def: CHOICE '{' type_assig_list '}'  */
-#line 411 "ASN1.y"
+#line 412 "ASN1.y"
                                             {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_CHOICE);
                                              _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2558 "ASN1.c"
+#line 2549 "ASN1.c"
     break;
 
   case 113: /* any_def: ANY  */
-#line 415 "ASN1.y"
+#line 416 "ASN1.y"
                                        {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_ANY);}
-#line 2564 "ASN1.c"
+#line 2555 "ASN1.c"
     break;
 
   case 114: /* any_def: ANY DEFINED BY IDENTIFIER  */
-#line 416 "ASN1.y"
+#line 417 "ASN1.y"
                                        {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_ANY|CONST_DEFINED_BY);
                                         _asn1_set_down((yyval.node),_asn1_add_static_node(&e_list, ASN1_ETYPE_CONSTANT));
 	                                _asn1_set_name(_asn1_get_down((yyval.node)),(yyvsp[0].str));}
-#line 2572 "ASN1.c"
+#line 2563 "ASN1.c"
     break;
 
   case 115: /* known_string: UTF8String  */
-#line 421 "ASN1.y"
+#line 422 "ASN1.y"
                          { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2578 "ASN1.c"
+#line 2569 "ASN1.c"
     break;
 
   case 116: /* known_string: VisibleString  */
-#line 422 "ASN1.y"
+#line 423 "ASN1.y"
                          { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2584 "ASN1.c"
+#line 2575 "ASN1.c"
     break;
 
   case 117: /* known_string: PrintableString  */
-#line 423 "ASN1.y"
+#line 424 "ASN1.y"
                            { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2590 "ASN1.c"
+#line 2581 "ASN1.c"
     break;
 
   case 118: /* known_string: UniversalString  */
-#line 424 "ASN1.y"
+#line 425 "ASN1.y"
                            { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2596 "ASN1.c"
+#line 2587 "ASN1.c"
     break;
 
   case 119: /* known_string: IA5String  */
-#line 425 "ASN1.y"
+#line 426 "ASN1.y"
                      { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2602 "ASN1.c"
+#line 2593 "ASN1.c"
     break;
 
   case 120: /* known_string: NumericString  */
-#line 426 "ASN1.y"
+#line 427 "ASN1.y"
                          { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2608 "ASN1.c"
+#line 2599 "ASN1.c"
     break;
 
   case 121: /* known_string: TeletexString  */
-#line 427 "ASN1.y"
+#line 428 "ASN1.y"
                          { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2614 "ASN1.c"
+#line 2605 "ASN1.c"
     break;
 
   case 122: /* known_string: BMPString  */
-#line 428 "ASN1.y"
+#line 429 "ASN1.y"
                      { SAFE_COPY((yyval.str),sizeof((yyval.str)),"%s",last_token); }
-#line 2620 "ASN1.c"
+#line 2611 "ASN1.c"
     break;
 
   case 123: /* type_invalid: known_string "::=" '[' class NUM ']' IMPLICIT OCTET STRING  */
-#line 431 "ASN1.y"
+#line 432 "ASN1.y"
                                                                           {
 #ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
 	fprintf(stderr, "%s:%u: Warning: %s is a built-in ASN.1 type.\n", file_name, line_number, (yyvsp[-8].str));
 #endif
 }
-#line 2630 "ASN1.c"
+#line 2621 "ASN1.c"
     break;
 
   case 124: /* type_def: IDENTIFIER "::=" type_assig_right_tag  */
-#line 438 "ASN1.y"
+#line 439 "ASN1.y"
                                                   { (yyval.node)=_asn1_set_name((yyvsp[0].node),(yyvsp[-2].str));}
-#line 2636 "ASN1.c"
+#line 2627 "ASN1.c"
     break;
 
   case 125: /* constant_def: IDENTIFIER OBJECT STR_IDENTIFIER "::=" '{' obj_constant_list '}'  */
-#line 442 "ASN1.y"
+#line 443 "ASN1.y"
                         {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OBJECT_ID|CONST_ASSIGN);
                          _asn1_set_name((yyval.node),(yyvsp[-6].str));
                          _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2644 "ASN1.c"
+#line 2635 "ASN1.c"
     break;
 
   case 126: /* constant_def: IDENTIFIER IDENTIFIER "::=" '{' obj_constant_list '}'  */
-#line 446 "ASN1.y"
+#line 447 "ASN1.y"
                         {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OBJECT_ID|CONST_ASSIGN|CONST_1_PARAM);
                          _asn1_set_name((yyval.node),(yyvsp[-5].str));
                          _asn1_set_value((yyval.node),(yyvsp[-4].str),strlen((yyvsp[-4].str))+1);
                          _asn1_set_down((yyval.node),(yyvsp[-1].node));}
-#line 2653 "ASN1.c"
+#line 2644 "ASN1.c"
     break;
 
   case 127: /* constant_def: IDENTIFIER INTEGER "::=" pos_neg_num  */
-#line 451 "ASN1.y"
+#line 452 "ASN1.y"
                         {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_INTEGER|CONST_ASSIGN);
                          _asn1_set_name((yyval.node),(yyvsp[-3].str));
                          _asn1_set_value((yyval.node),(yyvsp[0].str),strlen((yyvsp[0].str))+1);}
-#line 2661 "ASN1.c"
+#line 2652 "ASN1.c"
     break;
 
   case 128: /* type_constant: type_def  */
-#line 456 "ASN1.y"
+#line 457 "ASN1.y"
                               {(yyval.node)=(yyvsp[0].node);}
-#line 2667 "ASN1.c"
+#line 2658 "ASN1.c"
     break;
 
   case 129: /* type_constant: type_invalid  */
-#line 457 "ASN1.y"
+#line 458 "ASN1.y"
                               {(yyval.node)=NULL;}
-#line 2673 "ASN1.c"
+#line 2664 "ASN1.c"
     break;
 
   case 130: /* type_constant: constant_def  */
-#line 458 "ASN1.y"
+#line 459 "ASN1.y"
                               {(yyval.node)=(yyvsp[0].node);}
-#line 2679 "ASN1.c"
+#line 2670 "ASN1.c"
     break;
 
   case 131: /* type_constant_list: type_constant  */
-#line 461 "ASN1.y"
+#line 462 "ASN1.y"
                                         {(yyval.node)=(yyvsp[0].node);}
-#line 2685 "ASN1.c"
+#line 2676 "ASN1.c"
     break;
 
   case 132: /* type_constant_list: type_constant_list type_constant  */
-#line 462 "ASN1.y"
+#line 463 "ASN1.y"
                                                          {if (!(yyvsp[-1].node))
                                                             {
                                                               (yyval.node) = (yyvsp[0].node);
@@ -2695,45 +2686,45 @@ yyreduce:
                                                               (yyval.node)=(yyvsp[-1].node);
                                                               if ((yyvsp[0].node)) _asn1_set_right(_asn1_get_last_right((yyvsp[-1].node)),(yyvsp[0].node));
                                                             }}
-#line 2699 "ASN1.c"
+#line 2690 "ASN1.c"
     break;
 
   case 133: /* definitions_id: IDENTIFIER '{' obj_constant_list '}'  */
-#line 473 "ASN1.y"
+#line 474 "ASN1.y"
                                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OBJECT_ID);
                                                           _asn1_set_down((yyval.node),(yyvsp[-1].node));
                                                           _asn1_set_name((yyval.node),(yyvsp[-3].str));}
-#line 2707 "ASN1.c"
+#line 2698 "ASN1.c"
     break;
 
   case 134: /* definitions_id: IDENTIFIER '{' '}'  */
-#line 476 "ASN1.y"
+#line 477 "ASN1.y"
                                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OBJECT_ID);
                                                           _asn1_set_name((yyval.node),(yyvsp[-2].str));}
-#line 2714 "ASN1.c"
+#line 2705 "ASN1.c"
     break;
 
   case 135: /* definitions_id: IDENTIFIER  */
-#line 478 "ASN1.y"
+#line 479 "ASN1.y"
                                                          {(yyval.node)=_asn1_add_static_node(&e_list, ASN1_ETYPE_OBJECT_ID);
                                                           _asn1_set_name((yyval.node),(yyvsp[0].str));}
-#line 2721 "ASN1.c"
+#line 2712 "ASN1.c"
     break;
 
   case 136: /* explicit_implicit: EXPLICIT  */
-#line 502 "ASN1.y"
+#line 503 "ASN1.y"
                                {(yyval.constant)=CONST_EXPLICIT;}
-#line 2727 "ASN1.c"
+#line 2718 "ASN1.c"
     break;
 
   case 137: /* explicit_implicit: IMPLICIT  */
-#line 503 "ASN1.y"
+#line 504 "ASN1.y"
                                {(yyval.constant)=CONST_IMPLICIT;}
-#line 2733 "ASN1.c"
+#line 2724 "ASN1.c"
     break;
 
 
-#line 2737 "ASN1.c"
+#line 2728 "ASN1.c"
 
       default: break;
     }
@@ -2809,7 +2800,7 @@ yyerrlab:
           }
         yyerror (yymsgp);
         if (yysyntax_error_status == YYENOMEM)
-          goto yyexhaustedlab;
+          YYNOMEM;
       }
     }
 
@@ -2845,6 +2836,7 @@ yyerrorlab:
      label yyerrorlab therefore never appears in user code.  */
   if (0)
     YYERROR;
+  ++yynerrs;
 
   /* Do not reclaim the symbols of the rule whose action triggered
      this YYERROR.  */
@@ -2905,7 +2897,7 @@ yyerrlab1:
 `-------------------------------------*/
 yyacceptlab:
   yyresult = 0;
-  goto yyreturn;
+  goto yyreturnlab;
 
 
 /*-----------------------------------.
@@ -2913,24 +2905,22 @@ yyacceptlab:
 `-----------------------------------*/
 yyabortlab:
   yyresult = 1;
-  goto yyreturn;
+  goto yyreturnlab;
 
 
-#if 1
-/*-------------------------------------------------.
-| yyexhaustedlab -- memory exhaustion comes here.  |
-`-------------------------------------------------*/
+/*-----------------------------------------------------------.
+| yyexhaustedlab -- YYNOMEM (memory exhaustion) comes here.  |
+`-----------------------------------------------------------*/
 yyexhaustedlab:
   yyerror (YY_("memory exhausted"));
   yyresult = 2;
-  goto yyreturn;
-#endif
+  goto yyreturnlab;
 
 
-/*-------------------------------------------------------.
-| yyreturn -- parsing is finished, clean up and return.  |
-`-------------------------------------------------------*/
-yyreturn:
+/*----------------------------------------------------------.
+| yyreturnlab -- parsing is finished, clean up and return.  |
+`----------------------------------------------------------*/
+yyreturnlab:
   if (yychar != _ASN1_YYEMPTY)
     {
       /* Make sure we have latest lookahead translation.  See comments at
@@ -2958,7 +2948,7 @@ yyreturn:
   return yyresult;
 }
 
-#line 507 "ASN1.y"
+#line 508 "ASN1.y"
 
 
 
@@ -3030,7 +3020,7 @@ _asn1_yylex (void)
             {                   /* Comments */
               lastc = 0;
               counter = 0;
-              /* A comment finishes at the next double hypen or the end of line */
+              /* A comment finishes at the next double hyphen or the end of line */
               while ((c = fgetc (file_asn1)) != EOF && c != '\n' &&
                      (lastc != '-' || (lastc == '-' && c != '-')))
                 lastc = c;

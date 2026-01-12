@@ -9,7 +9,7 @@ inside *POINTER).
 @var{ider}: vector that will contain the DER encoding. DER must be a
 pointer to memory cells already allocated.
 
-@var{len}: number of bytes of * @code{ider} :  @code{ider} [0].. @code{ider} [len-1], Initialy
+@var{len}: number of bytes of * @code{ider} :  @code{ider} [0].. @code{ider} [len-1], Initially
 holds the sizeof of der vector.
 
 @var{ErrorDescription}: return the error description or an empty

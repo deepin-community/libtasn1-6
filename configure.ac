@@ -1,5 +1,5 @@
 dnl Process this file with autoconf to produce a configure script.
-# Copyright (C) 2002-2021 Free Software Foundation, Inc.
+# Copyright (C) 2002-2026 Free Software Foundation, Inc.
 #
 # This file is part of LIBTASN1.
 #
@@ -25,7 +25,7 @@ AC_INIT([GNU Libtasn1],
 # Interfaces added:                             AGE++
 # Interfaces removed:                           AGE=0
 AC_SUBST(LT_CURRENT, 12)
-AC_SUBST(LT_REVISION, 2)
+AC_SUBST(LT_REVISION, 5)
 AC_SUBST(LT_AGE, 6)
 
 AC_SUBST([MAJOR_VERSION], [`echo $PACKAGE_VERSION|cut -d'.' -f1`])
@@ -36,10 +36,10 @@ AC_SUBST([NUMBER_VERSION], [`printf '0x%02x%02x%02x' $MAJOR_VERSION $MINOR_VERSI
 AC_MSG_NOTICE([$PACKAGE_NAME $PACKAGE_VERSION $PACKAGE_TARNAME $MAJOR_VERSION.$MINOR_VERSION.$PATCH_VERSION $NUMBER_VERSION $LT_CURRENT:$LT_REVISION:$LT_AGE $DLL_VERSION])
 
 AC_CONFIG_AUX_DIR([build-aux])
-AC_CONFIG_MACRO_DIR([m4])
+AC_CONFIG_MACRO_DIRS([m4 src/gl/m4])
 AC_CONFIG_HEADERS(config.h)
 
-AM_INIT_AUTOMAKE([-Wall -Wno-portability])
+AM_INIT_AUTOMAKE([tar-ustar -Wall -Wno-portability])
 AM_SILENT_RULES([yes])
 
 AC_PROG_CC
@@ -63,8 +63,6 @@ AC_CHECK_SIZEOF(unsigned int, 4)
 
 gl_INIT
 sgl_INIT
-
-AX_CODE_COVERAGE
 
 AC_ARG_ENABLE([gcc-warnings],
   [AS_HELP_STRING([--disable-gcc-warnings],
@@ -113,6 +111,23 @@ AC_SEARCH_LIBS([dlsym], [dl dld])
 FUZZ_LIBS=$LIBS
 LIBS=$OLD_LIBS
 AC_SUBST([FUZZ_LIBS])
+
+st_help2man=0
+st_touch=197001010000.00
+AC_MSG_CHECKING([for timestamps of last git commit])
+if test -e "$srcdir"/.git && command -v git > /dev/null; then
+   if tmp=$(git log -1 --format=%cd --date=unix); then
+     st_help2man="$tmp"
+   fi
+   if tmp=$(env TZ=UTC0 git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S); then
+      st_touch="$tmp"
+   fi
+fi
+AC_SUBST(SOURCETIME_HELP2MAN, "${SOURCETIME_HELP2MAN:-$st_help2man}")
+AC_MSG_RESULT(help2man $SOURCETIME_HELP2MAN touch $st_touch)
+env TZ=UTC0 \
+    touch -m -t "$st_touch" \
+          "$srcdir"/NEWS.md "$srcdir"/doc/$PACKAGE.texi
 
 AC_CONFIG_FILES([
   Makefile

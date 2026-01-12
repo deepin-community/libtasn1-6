@@ -119,7 +119,7 @@ result=asn1_write_value(cert,
 @var{ivalue}: vector that will contain the element's content, must be a
 pointer to memory cells already allocated (may be @code{NULL} ).
 
-@var{len}: number of bytes of *value: value[0]..value[len-1]. Initialy
+@var{len}: number of bytes of *value: value[0]..value[len-1]. Initially
 holds the sizeof value.
 
 Returns the value of one element inside a structure.
@@ -190,7 +190,7 @@ this function may return @code{ASN1_SUCCESS}  even if the provided  @code{len} i
 @var{ivalue}: vector that will contain the element's content, must be a
 pointer to memory cells already allocated (may be @code{NULL} ).
 
-@var{len}: number of bytes of *value: value[0]..value[len-1]. Initialy
+@var{len}: number of bytes of *value: value[0]..value[len-1]. Initially
 holds the sizeof value.
 
 @var{etype}: The type of the value read (ASN1_ETYPE)

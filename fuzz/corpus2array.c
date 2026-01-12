@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2021 Free Software Foundation, Inc.
+ * Copyright (C) 2019-2026 Free Software Foundation, Inc.
  *
  * This file is part of LIBTASN1.
  *
@@ -14,9 +14,8 @@
  * Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public
- * License along with this library; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA
+ * License along with this library; if not, see
+ * <https://www.gnu.org/licenses/>.
  */
 
 /*
@@ -30,6 +29,7 @@
    };   cat leak-d69d42ff01f6c3acca35dee27538a99e6821fced | ./corpus2array
  */
 
+#include <config.h>
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -128,15 +128,16 @@ main (void)
       if (e.type)
 	{
 	  int add = 0;
+	  int i;
 
-	  // we leave the lowest 8 bit out
+	  /* we leave the lowest 8 bit out */
 	  if ((e.type & 0xFF) == 17)
 	    {
 	      printf (", ASN1_ETYPE_TIME");
 	      add = 1;
 	    }
 
-	  for (int i = 8; i < 32; i++)
+	  for (i = 8; i < 32; i++)
 	    {
 	      if ((e.type & (1U << i)) && typename[i - 8])
 		{

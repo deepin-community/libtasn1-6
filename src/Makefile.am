@@ -1,5 +1,5 @@
 ## Process this file with automake to produce Makefile.in
-# Copyright (C) 2002-2021 Free Software Foundation, Inc.
+# Copyright (C) 2002-2026 Free Software Foundation, Inc.
 #
 # This file is part of LIBTASN1.
 #
@@ -20,15 +20,10 @@ SUBDIRS = gl
 
 AM_CFLAGS = $(WARN_CFLAGS) $(WERROR_CFLAGS)
 AM_CPPFLAGS = -I$(top_builddir)/lib/includes -I$(top_srcdir)/lib/includes
-AM_CPPFLAGS += -I$(top_builddir)/lib/gl -I$(top_srcdir)/lib/gl
 AM_CPPFLAGS += -I$(builddir)/gl -I$(srcdir)/gl
-
-AM_CFLAGS += $(CODE_COVERAGE_CFLAGS)
-AM_CPPFLAGS += $(CODE_COVERAGE_CPPFLAGS)
 
 LDADD = ../lib/libtasn1.la ../lib/gl/libgnu.la gl/libsgl.la
 LDADD += $(LIB_CLOCK_GETTIME) $(LTLIBINTL)
-AM_LDFLAGS = $(CODE_COVERAGE_LDFLAGS)
 
 bin_PROGRAMS = asn1Parser asn1Coding asn1Decoding
 
